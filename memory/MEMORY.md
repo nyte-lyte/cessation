@@ -251,8 +251,11 @@ Full details in `memory/tracker.md`.
 - Synced to v3. After any new piece: `node sync-tracker.mjs --write` (needs local ord on :80)
 
 ## nytelyte.xyz
-- Artist portfolio at https://nytelyte.xyz (github: nyte-lyte/nytelyte). The repo is **not on this machine** (checked 2026-10-31).
-- Its homepage embed was built on a v2-era copy of the engine. The v3 engine holds black outside ord, so the embed cannot be a plain copy of it — state of the live embed unverified.
+- Artist portfolio at https://nytelyte.xyz (github: nyte-lyte/nytelyte). The repo is not on this machine; check the live site instead.
+- **Homepage embed is v3** (verified from the deployed JS 2026-10-31): an iframe of
+  `https://ordinals.com/content/<id>`, picked at random from 9 v3 pieces —
+  0, 6, 10, 17, 18, 22, 24, 27, 30. No engine copy; it renders on ordinals.com, where
+  the engine's `/content` and `/r/` paths resolve.
 
 ## User Preferences
 - Communication: concise, direct, no emojis
