@@ -35,6 +35,12 @@ placeholder string, and `ord-cold` and `ord` are unencrypted.
   normal website holds black. Proven, not theorised.
 - **The engine is a root inscription** — no parent. v1/v2 are not its ancestors and
   are not in its sibling set.
+- **There will not be a new engine** (creator, 2026-11-25). This one is final. Never
+  propose a new engine as the fix for anything; work within what is inscribed.
+- **Explorers without ord's `/r/` endpoints show the pieces black** — by design, the
+  engine needs `/r/metadata` for its data. Verified 2026-11-25: ordiscan serves
+  `/content/` but answers every `/r/` path 403, so pieces hold black there. ordinals.com
+  renders them. Fixing ordiscan is up to ordiscan, not the engine.
 - **Collection: 31 pieces**, 0–30, readings 2018-07-16 → 2026-09-18 (piece 30).
 - **Seven test suites**, all green at inscription: engine_purity, scale,
   refresh_integrity, reanimation, newcomer, any_reading, boot.
