@@ -24,8 +24,14 @@ Due with the next reading, ~mid-December 2026 (piece 30 was 2026-09-18).
 
 ## Deferred by decision
 
-- **Back up the ord index.** `/Volumes/Bitcoin/Ord/index.redb`, ~174 GiB, a month to
-  rebuild, only copies from 2024. Needs an external drive that is not `/Volumes/Bitcoin`.
+- **Back up the ord index.** `/Volumes/Bitcoin/Ord/index.redb`, **228.5 GiB** (2026-11-26,
+  up from 173 GiB on 09-20 — ~55 GiB for a 9,800-block catch-up; redb never shrinks),
+  a month to rebuild, only copies from 2024. Needs an external drive that is not
+  `/Volumes/Bitcoin`, with ~250 GiB free.
+- **Watch space on `/Volumes/Bitcoin`.** 400 GiB free on 2026-11-26. Running ord + Core
+  continuously uses ~30 GiB/month (index + blocks), so roughly a year of headroom.
+  Deleting the three 2024 `index.redb.*.old` copies frees 242 GB — only once a
+  current backup exists.
   Stop ord with `kill -INT` first. Detail: [inscribe.md](inscribe.md) §9.
 - **Security pass.** Detail: [wallets.md](wallets.md).
   - `ord-v3` encryption passphrase is a placeholder exposed in transcripts —
