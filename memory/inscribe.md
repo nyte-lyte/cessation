@@ -1108,6 +1108,29 @@ refuses. Wait for that reveal, `verify-piece.sh` it, append it to
 `node sync-tracker.mjs --write` regenerated the tracker's chain data from the
 chain and swapped v2 -> v3 in one change. Run it after any future piece.
 
+## 8e. Pieces after the run — one per reading
+
+| piece | inscription id | sat | anchor block | reveal block | reading | inscribed |
+|---|---|---|---|---|---|---|
+| 31 | `131c926b02252f59a193688dadd911afc161fe31a87fbd5e7d97fd2173815a48i0` | 12425429610041 | 980846 | 980847 | 2026-12-17 | 2026-12-19 |
+
+**Piece 31.** Same checks as §8d, all passed by `verify-piece.sh`. hashTail 42;
+paired with 30, karma 0.3627 vs threshold 0.3067, so the pair reanimates rather than
+liberating at full cycle. Rehearsed first on regtest (testing.md). Handoff fee 212,
+inscription fees 618. The handoff sat unconfirmed through a ~30-min block gap
+that pushed the backlog above 1 sat/vB to 1.6 MvB, then confirmed unbumped three
+blocks later.
+
+**Spam in `ord-cold` — check before every handoff.** `peel.js` picks its fee input
+from Core's `listunspent`, which cannot see inscriptions. On 2026-12-19 the dry run
+chose `db749822…:182`, 546 sat carrying someone else's airdropped inscription
+(delegate to a WebP image) sent to a reused `ord-cold` address in October. It would
+not have touched the rare sat, but it would have pulled a stranger's inscription
+into the handoff and back into `ord-cold` as change (it sat at offset 273, inside
+the change). Burned it instead: a separate transaction, spam output in, one
+zero-value OP_RETURN out, all 546 sat as fee (`4096e2a5…c553`). Before a handoff,
+read the dry run's `funding` line and check that output on ord for inscriptions.
+
 ## 9. Still open — corrected 2026-09-20
 
 This section was stale and gave three wrong answers to anyone consulting it mid-run.

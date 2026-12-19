@@ -4,17 +4,20 @@
 what was done. No "done this session" sections, no checkmarks, no history. Re-verified
 against chain and code 2026-11-04.
 
-## Next piece — 31
+## Next piece — 32
 
-Reading 2026-12-17 is in (`2eb8afc`); tests pass; rehearsed on regtest 2026-12-19
-(result in [testing.md](testing.md)). `inscribed_blocks.json` is back to the 31
-mainnet blocks and `dist/` is purged. What is left:
+Due with the next reading, ~mid-March 2027 (piece 31 was 2026-12-17). Loop in
+[MEMORY.md](MEMORY.md) "The next piece". Piece 32's sat is 12425429610042.
 
-1. Mainnet: `handoff-piece.sh 31` → confirm → `node inscribe.js 31 …` →
-   `inscribe-piece.sh 31` → `verify-piece.sh` → append to `run_log.jsonl`.
-   Rules in [inscribe.md](inscribe.md) §3. Piece 31's sat is 12425429610041, carrier
-   `c77887e6…4b72:1`, verified unspent with the sat at offset 0 on 2026-12-14.
-2. `node sync-tracker.mjs --write`.
+1. Add the reading; run the tests. 2. Rehearse on regtest; restore
+   `inscribed_blocks.json` (`git checkout`) and purge `dist/` afterwards.
+3. Mainnet handoff → inscribe → verify → `run_log.jsonl` → `sync-tracker --write`.
+
+## Hardening found on piece 31
+
+- `peel.js` can pick an inscribed output as the handoff's fee input (Core cannot see
+  inscriptions). Make `handoff-piece.sh` refuse a funding input that ord reports
+  as inscribed or runic. Detail: [inscribe.md](inscribe.md) §8e.
 
 ## Deferred by decision
 

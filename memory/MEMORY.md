@@ -2,22 +2,22 @@
 
 ## READ FIRST — v3 is the collection (rewritten 2026-10-31)
 
-**v3 was inscribed 2026-09-20. The engine and all 31 pieces are live on Bitcoin.**
+**v3 was inscribed 2026-09-20 (pieces 0–30). Piece 31 followed on 2026-12-19. 32 pieces are live on Bitcoin.**
 Anything describing an earlier state — v1, v2, "not inscribed yet", pieces on Omega
 sats, the hot `ord` wallet as the inscribing wallet — is **wrong for the collection**.
 Older topic files still carry some of it; where a file disagrees with this section, this
-section wins. Re-checked on chain 2026-10-31 (mempool.space): all 31 reveals confirmed,
-no piece output spent, engine output unspent since piece 30.
+section wins. Re-checked on chain 2026-12-19: 32 children under the engine; the
+engine sits at output 0 of piece 31's reveal (`131c926b…5a48:0`), in `ord-v3`.
 
 ```
 engine  936f1fbe6eb8f3a88ca6b6efde96722124182518b2a713210dfcfdec06410f67i0
-        Omega sat 1459982499999999 · 31 children · MUST stay in ord-v3
-pieces  0-30 on consecutive Nakamoto sats 12425429610010 .. 12425429610040
-        anchor blocks 967877 .. 967949
-cost    ~47,282 sat at 1 sat/vB · 128 carriers still locked in ord-cold
+        Omega sat 1459982499999999 · 32 children · MUST stay in ord-v3
+pieces  0-31 on consecutive Nakamoto sats 12425429610010 .. 12425429610041
+        anchor blocks 967877 .. 967949 (0-30), 980846 (31)
+cost    ~47,282 sat for the v3 run + 830 for piece 31 · 127 carriers locked in ord-cold
 ```
 
-Full record in [inscribe.md](inscribe.md) §8c–§8d; per-piece log in `run_log.jsonl`;
+Full record in [inscribe.md](inscribe.md) §8c–§8e; per-piece log in `run_log.jsonl`;
 engine id also in `ENGINE_ID.txt`.
 
 **Open, both deferred by decision, not oversight:** the ord index backup
@@ -41,31 +41,33 @@ placeholder string, and `ord-cold` and `ord` are unencrypted.
   engine needs `/r/metadata` for its data. Verified 2026-11-25: ordiscan serves
   `/content/` but answers every `/r/` path 403, so pieces hold black there. ordinals.com
   renders them. Fixing ordiscan is up to ordiscan, not the engine.
-- **Collection: 31 pieces**, 0–30, readings 2018-07-16 → 2026-09-18 (piece 30).
+- **Collection: 32 pieces**, 0–31, readings 2018-07-16 → 2026-12-17 (piece 31).
 - **Seven test suites**, all green at inscription: engine_purity, scale,
   refresh_integrity, reanimation, newcomer, any_reading, boot.
 
 ### Wallets — full detail in [wallets.md](wallets.md)
 
-| wallet | role | encrypted | balance after the v3 run |
+| wallet | role | encrypted | balance after piece 31 |
 |---|---|---|---|
-| `ord-v3` | **inscribes v3; holds the engine permanently** | **yes** | 71,362 sat |
-| `ord-cold` | storage: 128 locked Nakamoto carriers | no | 93,708 sat |
+| `ord-v3` | **inscribes v3; holds the engine permanently** | **yes** | 71,074 sat |
+| `ord-cold` | storage: 127 locked Nakamoto carriers | no | 93,166 sat |
 | `ord` | archive of the abandoned v1/v2 layers — never inscribe from it | no | 35,922 sat |
 
 All three backed up to `~/wallet-backups/`; `ord-v3`'s is restore-verified. `ord` and
 `ord-cold` have **no mnemonic recorded** — their `.dat` files are the only way back in.
 
-### The next piece (31)
+### The next piece (32)
 
-New reading every ~3 months; piece 30 was 2026-09-18, so piece 31 is due ~mid-December
-2026. Same loop the v3 run used, one piece at a time:
+New reading every ~3 months; piece 31 was 2026-12-17, so piece 32 is due ~mid-March
+2027. Same loop as piece 31, one piece at a time:
 
 1. Add the reading to `data/health_data_sets.js`; run the test suites.
 2. Rehearse on regtest first (`ord-env`) — a genuinely new reading is the one thing
-   that can reach across and re-rank pieces already on chain.
-3. Mainnet: `handoff-piece.sh 31` → confirm → `node inscribe.js 31 …` →
-   `inscribe-piece.sh 31` → `verify-piece.sh` → append to `run_log.jsonl`.
+   that can reach across and re-rank pieces already on chain. Regtest holds a
+   mainnet-identical engine with pieces 0–31 (testing.md).
+3. Mainnet: `handoff-piece.sh 32` (read the dry run's funding input; see
+   inscribe.md §8e on spam) → confirm → `node inscribe.js 32 …` →
+   `inscribe-piece.sh 32` → `verify-piece.sh` → append to `run_log.jsonl`.
 4. `node sync-tracker.mjs --write` to regenerate the tracker's chain data.
 
 ord must be level with bitcoind first (it drifts whenever the laptop sleeps). Rules
