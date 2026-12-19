@@ -745,6 +745,30 @@ let healthDataSets = [
       calcium: 9.5,
     },
   },
+  {
+    date: "2026-12-17",
+    ecg: {
+      ventRate: 63,
+      prInterval: 159,
+      qrsInterval: 90,
+      qtInterval: 403,
+      qtcInterval: 409,
+      pAxis: 72,
+      rAxis: 95,
+      tAxis: 48,
+    },
+    labs: {
+      glucose: 114,
+      nitrogen: 20,
+      creatinine: 0.67,
+      eGFR: 110,
+      sodium: 137,
+      potassium: 4.5,
+      chloride: 106,
+      carbonDioxide: 23,
+      calcium: 9.1,
+    },
+  },
 ];
 
 healthDataSets.sort((a, b) => {
