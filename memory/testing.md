@@ -159,6 +159,40 @@ discovery works, MIME types are right. Verified 2026-04-05 and 2026-04-11 for th
 architecture current at those dates; re-verified end-to-end 2026-09-06 for v3
 (see "Measured on chain" above).
 
+### The regtest chain — what it holds, and how to stop it
+
+Rebuilt 2026-12-19 for the piece 31 rehearsal. Engine
+`cc2821c502b11ca9b6a6ce5c127e54316c1634d1b2d702a669d913fe195ae2d4i0` at block 1057 is
+**byte-identical to the mainnet engine** (md5 `b1ef3a96…`, 83,444 bytes). Pieces 0–31
+with the real readings sit under it, one block each, ids in `regtest_pieces.txt`. Any
+other JS inscription on regtest is an older engine build — check md5 before using one.
+
+**Stop regtest Core with `bitcoin-cli -datadir=ord-env stop` BEFORE stopping `ord env`,
+and wait for `Shutdown done` in `ord-env/regtest/debug.log`.** Interrupting `ord env`
+tears bitcoind down before it flushes. That is how blocks 1057–1093 — the previous
+mainnet-identical engine and all its pieces — vanished from Core on 2026-09-19 while
+ord's index kept listing them. Symptom: `/r/blockheight` on :9001 reports a higher
+height than `bitcoin-cli getblockcount`. Fix: move `ord-env/regtest/index.redb` aside
+and let ord reindex (seconds). The stale one is kept as `index.redb.stale-1093`.
+
+`ord env` also starts its ord server before Core answers RPC, so the server can exit
+with "Connection refused" and leave Core running alone. Start it by hand:
+`ord --datadir <repo>/ord-env server --polling-interval=100ms --http-port 9001`.
+
+### A new reading arriving — rehearsed 2026-12-19 (piece 31, reading 2026-12-17)
+
+Probed pieces 0, 7, 15, 22, 30 in headless Brave before and after inscribing 31,
+recording the last value set for every uniform. After: every one logged
+`collection resolved — 32 piece(s)` and every percentile uniform moved from an n=31 to
+an n=32 denominator (e.g. 0.8667 → 0.8710). Norm uniforms barely moved because the
+reading set no new min or max. CBOR round-tripped (`cbor_verify.mjs` ✓), metadata gate
+passed, 330-sat output, parent = engine.
+
+**Expected, not a bug:** piece 30's `u_potassium` and `u_rAxisPct` went *up*
+(0.667 → 0.806, 0.767 → 0.806). The newest piece has no successor, so
+`getAgedDataset` gives it zero drift. Once 31 exists, 30 starts aging toward 31's
+reading, and 31 is the one that holds still. Every future piece does this to the one before it.
+
 ## AGE — tested 2026-09-12, and it found a real bug
 
 The age axis is listed below as one regtest cannot reach. It can, with two fakes, because

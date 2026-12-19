@@ -6,21 +6,15 @@ against chain and code 2026-11-04.
 
 ## Next piece — 31
 
-Due with the next reading, ~mid-December 2026 (piece 30 was 2026-09-18).
+Reading 2026-12-17 is in (`2eb8afc`); tests pass; rehearsed on regtest 2026-12-19
+(result in [testing.md](testing.md)). `inscribed_blocks.json` is back to the 31
+mainnet blocks and `dist/` is purged. What is left:
 
-1. Add the reading to `data/health_data_sets.js`; run the test suites.
-   `inscribe.js` refuses any index past the last reading, so it cannot go early.
-2. Rehearse on regtest (`ord-env`). **Check what the regtest chain actually holds
-   first** — `regtest_pieces.txt` stops at 29 and the notes about it are old.
-   The test is that the existing pieces re-rank, not just that 31 inscribes.
-3. **Before mainnet, restore the two files the rehearsal dirties:**
-   - `inscribed_blocks.json` — holds the 31 mainnet blocks now (correct). Regtest
-     overwrites it; put the mainnet version back (`git checkout`).
-   - `dist/` — purge regtest-anchored output.
-4. Mainnet: `handoff-piece.sh 31` → confirm → `node inscribe.js 31 …` →
+1. Mainnet: `handoff-piece.sh 31` → confirm → `node inscribe.js 31 …` →
    `inscribe-piece.sh 31` → `verify-piece.sh` → append to `run_log.jsonl`.
-   Rules in [inscribe.md](inscribe.md) §3.
-5. `node sync-tracker.mjs --write`.
+   Rules in [inscribe.md](inscribe.md) §3. Piece 31's sat is 12425429610041, carrier
+   `c77887e6…4b72:1`, verified unspent with the sat at offset 0 on 2026-12-14.
+2. `node sync-tracker.mjs --write`.
 
 ## Deferred by decision
 
